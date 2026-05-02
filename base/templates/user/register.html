@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="author" content="www.frebsite.nl"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>E-Grocery System</title>
+
+    <!-- Custom CSS -->
+    <link href="../../static/userResources/css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../static/adminResources/css/jquery.toast.min.css">
+
+
+    <script type="text/javascript">
+
+        function loadAreaCity() {
+            var userCityId = document.getElementById("userCity");
+            var userAreaId = document.getElementById("userArea");
+            userAreaId.innerHTML = "<option selected disabled>Select Area</option>";
+            var ajax = new XMLHttpRequest();
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState === 4) {
+                    var json = JSON.parse(ajax.responseText);
+                    for (var i = 0; i < json.length; i++) {
+                        var option = document.createElement("option");
+                        option.value = json[i].area_id;
+                        option.text = json[i].area_name;
+                        userAreaId.options.add(option);
+                    }
+                }
+            };
+            ajax.open("get", "/user/ajax_area_city?userCityId=" + userCityId.value, true);
+            ajax.send();
+        }
+
+    </script>
+</head>
+
+<body class="grocery-theme light">
+
+<!-- ============================================================== -->
+<!-- Preloader - style you can find in spinners.css -->
+<!-- ============================================================== -->
+<div id="preloader">
+    <div class="preloader"><span></span><span></span></div>
+</div>
+
+
+<!-- ============================================================== -->
+<!-- Main wrapper - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<div id="main-wrapper">
+
+
+    <!-- =========================== Login/Signup =================================== -->
+    <section class="pb-5">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                <div class="col-lg-8 col-md-12 col-sm-12">
+                    <div class="login_signup">
+                        <h3 class="login_sec_title">Create An Account</h3>
+                        <form action="/user/insert_user" method="post" onsubmit="return addRegisterType()">
+
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+
+                                        <input type="text" name="userFirstname" class="form-control"
+                                               placeholder="Enter First Name" id="userFirstname"
+                                               onkeypress='return event.charCode>=65 && event.charCode<=90 || event.charCode>=97 && event.charCode<=122'>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" name="userLastname" class="form-control"
+                                               placeholder="Enter Last Name" id="userLastname"
+                                               onkeypress='return event.charCode>=65 && event.charCode<=90 || event.charCode>=97 && event.charCode<=122'>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="email" name="loginUsername" class="form-control"
+                                               placeholder="Enter Email id" id="loginUsername">
+                                    </div>
+                                </div>
+
+                                {% if error_message %}
+
+                                    <div style="color:red;">{{ error_message }}</div>
+
+                                {% endif %}
+
+                                <br><br>
+
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <div class="btn-group-toggle mt-2 d-flex bd-highlight">
+                                            <div class="mr-2 ml-3">
+                                                <input id="male" class="radio-custom" type="radio" name="userGender"
+                                                       value="male">
+                                                <label for="male" class="radio-custom-label">Male</label>
+                                            </div>
+                                            <div class="ml-1 ml-3">
+                                                <input id="female" class="radio-custom" type="radio" name="userGender"
+                                                       value="female">
+                                                <label for="female" class="radio-custom-label">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <select class="form-control" name="userCity" id="userCity"
+                                                onchange="loadAreaCity()">
+                                            <option selected value="none">Select City</option>
+                                            {% for row in city_vo_list %}
+                                                <option value="{{ row['city_id'] }}">{{ row['city_name'] }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <select class="form-control form-control-lg" name="userArea"
+                                                id="userArea">
+                                            <option selected disabled>Select Area</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="password" name="loginUserPassword" class="form-control"
+                                               placeholder="Enter Password" id="loginUserPassword">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group">
+                                        <textarea class="form-control" name="userAddress"
+                                                  placeholder="Enter Your Address" id="userAddress"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group">
+                                        <button type="submit" style="width: 100%" class="btn btn-md btn-theme">Sign Up
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {% with message = get_flashed_messages() %}
+
+                                    {% if message %}
+
+                                        <div style="border:none;color: red">{{ message[0] }}</div>
+
+                                    {% endif %}
+
+                                {% endwith %}
+
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group" style="text-align: center">
+                                        <label>Already registered?</label><a href="/"> Login</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ Call To Action End ================================== -->
+    {% include 'user/footer.html' %}
+    <!-- cart -->
+    <!-- Switcher Start -->
+    <div class="w3-ch-sideBar w3-bar-block w3-card-2 w3-animate-right" style="display:none;right:0;" id="rightMenu">
+        <div class="rightMenu-scroll">
+            <h4 class="cart_heading">Your cart</h4>
+            <button onclick="closeRightMenu()" class="w3-bar-item w3-button w3-large"><i class="ti-close"></i></button>
+            <div class="right-ch-sideBar" id="side-scroll">
+
+                <div class="cart_select_items">
+                    <!-- Single Item -->
+                    <div class="cart_selected_single">
+                        <div class="cart_selected_single_thumb">
+                            <a href="#"><img src="../../static/userResources/images/product.jpg" class="img-fluid"
+                                             alt=""/></a>
+                        </div>
+                        <div class="cart_selected_single_caption">
+                            <h4 class="product_title">Mahik Book pro</h4>
+                            <span class="numberof_item">$15x2</span>
+                            <a href="#" class="text-danger">Remove</a>
+                        </div>
+                    </div>
+                    <!-- Single Item -->
+                    <div class="cart_selected_single">
+                        <div class="cart_selected_single_thumb">
+                            <a href="#"><img src="../../static/userResources/images/product.jpg" class="img-fluid"
+                                             alt=""/></a>
+                        </div>
+                        <div class="cart_selected_single_caption">
+                            <h4 class="product_title">Mahik Book pro</h4>
+                            <span class="numberof_item">$15x2</span>
+                            <a href="#" class="text-danger">Remove</a>
+                        </div>
+                    </div>
+                    <!-- Single Item -->
+                    <div class="cart_selected_single">
+                        <div class="cart_selected_single_thumb">
+                            <a href="#"><img src="../../static/userResources/images/product.jpg" class="img-fluid"
+                                             alt=""/></a>
+                        </div>
+                        <div class="cart_selected_single_caption">
+                            <h4 class="product_title">Mahik Book pro</h4>
+                            <span class="numberof_item">$15x2</span>
+                            <a href="#" class="text-danger">Remove</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart_subtotal">
+                    <h6>Subtotal<span class="theme-cl">$120.47</span></h6>
+                </div>
+
+                <div class="cart_action">
+                    <ul>
+                        <li><a href="" class="btn btn-go-cart btn-theme">View/Edit Cart</a></li>
+                        <li><a href="" class="btn btn-checkout">Checkout Now</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Left Collapse navigation -->
+    <div class="w3-ch-sideBar-left w3-bar-block w3-card-2 w3-animate-right" style="display:none;right:0;" id="leftMenu">
+        <div class="rightMenu-scroll">
+            <div class="flixel">
+                <h4 class="cart_heading">Navigation</h4>
+                <button onclick="closeLeftMenu()" class="w3-bar-item w3-button w3-large"><i class="ti-close"></i>
+                </button>
+            </div>
+
+            <div class="right-ch-sideBar">
+
+                <div class="side_navigation_collapse">
+                    <div class="d-navigation">
+                        <ul id="side-menu">
+                            <li class="dropdown">
+                                <a href="#">Category<span class="ti-angle-left"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li><a href="#">Grocery</a></li>
+                                    <li><a href="#">Organic</a></li>
+                                    <li><a href="#">Electronics</a></li>
+                                    <li><a href="#">Fashion</a></li>
+                                    <li><a href="#">Education</a></li>
+                                    <li><a href="#">Beauty</a></li>
+
+                                    <li class="dropdown">
+                                        <a href="#">Digital<span class="ti-angle-left"></span></a>
+                                        <ul class="nav nav-second-level">
+                                            <li><a href="#">Sub Product</a></li>
+                                            <li><a href="#">Sub Product</a></li>
+                                            <li><a href="#">Sub Product</a></li>
+                                            <li><a href="#">Sub Product</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#">Brands<span class="ti-angle-left"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li><a href="#">Nike</a></li>
+                                    <li><a href="#">Apple</a></li>
+                                    <li><a href="#">Hackerl</a></li>
+                                    <li><a href="#">Tuffan</a></li>
+                                    <li><a href="#">Orio</a></li>
+                                    <li><a href="#">Kite</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#">Products<span class="ti-angle-left"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li><a href="#">3 Columns products</a></li>
+                                    <li><a href="#">4 Columns products</a></li>
+                                    <li><a href="#">5 Columns products</a></li>
+                                    <li><a href="#">6 Columns products</a></li>
+                                    <li><a href="#">7 Columns products</a></li>
+                                    <li><a href="#">8 Columns products</a></li>
+                                </ul>
+                            </li>
+
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Blogs</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Buy Odex</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Left Collapse navigation -->
+
+
+    <!-- ============================================================== -->
+    <!-- End Wrapper -->
+    <!-- ============================================================== -->
+
+    <!-- ============================================================== -->
+    <!-- All Jquery -->
+    <!-- ============================================================== -->
+    <script src="../../static/userResources/js/jquery.min.js"></script>
+    <script src="../../static/userResources/js/popper.min.js"></script>
+    <script src="../../static/userResources/js/bootstrap.min.js"></script>
+    <script src="../../static/userResources/js/metisMenu.min.js"></script>
+    <script src="../../static/userResources/js/owl-carousel.js"></script>
+    <script src="../../static/userResources/js/ion.rangeSlider.min.js"></script>
+    <script src="../../static/userResources/js/smoothproducts.js"></script>
+    <script src="../../static/userResources/js/jquery-rating.js"></script>
+    <script src="../../static/userResources/js/jQuery.style.switcher.js"></script>
+    <script src="../../static/userResources/js/custom.js"></script>
+    <script src="../../static/adminResources/js/jquery.toast.min.js"></script>
+    <script src="../../static/adminResources/js/toaster.js"></script>
+
+    <script src="../../static/adminResources/js/customValidation.js"></script>
+
+    <script>
+        function openRightMenu() {
+            document.getElementById("rightMenu").style.display = "block";
+        }
+
+        function closeRightMenu() {
+            document.getElementById("rightMenu").style.display = "none";
+        }
+    </script>
+
+    <script>
+        function openLeftMenu() {
+            document.getElementById("leftMenu").style.display = "block";
+        }
+
+        function closeLeftMenu() {
+            document.getElementById("leftMenu").style.display = "none";
+        }
+    </script>
+
+    <script>
+        function openFilterSearch() {
+            document.getElementById("filter_search").style.display = "block";
+        }
+
+        function closeFilterSearch() {
+            document.getElementById("filter_search").style.display = "none";
+        }
+    </script>
+
+    <!-- ============================================================== -->
+    <!-- This page plugins -->
+    <!-- ============================================================== -->
+</div>
+</body>
+</html>

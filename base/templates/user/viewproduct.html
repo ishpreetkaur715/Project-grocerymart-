@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="author" content="www.frebsite.nl"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>E-Grocery System</title>
+
+    <!-- Custom CSS -->
+    <link href="../../static/userResources/css/styles.css" rel="stylesheet">
+
+</head>
+
+<body class="grocery-theme light">
+<!-- ============================================================== -->
+<!-- Main wrapper - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<div id="main-wrapper">
+    <!-- ============================================================== -->
+    {% include 'user/header.html' %}
+    <!-- =========================== Breadcrumbs =================================== -->
+    <div class="breadcrumbs_wrap dark">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="text-center">
+                        <h2 class="breadcrumbs_title">Product Page</h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- =========================== Breadcrumbs =================================== -->
+
+    <!-- =========================== Search Products =================================== -->
+    <section class="gray">
+        <div class="container-fluid">
+            <!-- row -->
+            <div class="row">
+                <!-- Single Item -->
+                {% for row in product_vo_list %}
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+
+                        <div class="woo_product_grid">
+
+                            <div class="woo_product_thumb">
+
+                                <img src="{{ row['product_image_path'] }}{{ row['product_image_name'] }}"
+                                     class="img-fluid" alt=""/>
+                            </div>
+                            <div class="woo_product_caption center">
+                                <div class="woo_title">
+                                    <h4 class="woo_pro_title">{{ row['product_name'] }}</h4>
+                                </div>
+                                <div class="woo_price">
+                                    <h6>₹{{ row['product_price'] }}</h6>
+                                </div>
+                            </div>
+                            <div class="woo_product_cart hover">
+                                <ul>
+                                    <li><a href="/user/view_product_detail?productId={{ row['product_id'] }}"
+                                           class="woo_cart_btn btn_cart"><i
+                                            class="ti-eye"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- =========================== Search Products =================================== -->
+
+    {% include 'user/footer.html' %}
+
+    <!-- cart -->
+</div>
+<!-- ============================================================== -->
+<!-- End Wrapper -->
+<!-- ============================================================== -->
+
+<!-- ============================================================== -->
+<!-- All Jquery -->
+<!-- ============================================================== -->
+<script src="../../static/userResources/js/jquery.min.js"></script>
+<script src="../../static/userResources/js/popper.min.js"></script>
+<script src="../../static/userResources/js/bootstrap.min.js"></script>
+<script src="../../static/userResources/js/metisMenu.min.js"></script>
+<script src="../../static/userResources/js/owl-carousel.js"></script>
+<script src="../../static/userResources/js/ion.rangeSlider.min.js"></script>
+<script src="../../static/userResources/js/smoothproducts.js"></script>
+<script src="../../static/userResources/js/jquery-rating.js"></script>
+<script src="../../static/userResources/js/jQuery.style.switcher.js"></script>
+<script src="../../static/userResources/js/custom.js"></script>
+
+<script>
+    function openRightMenu() {
+        document.getElementById("rightMenu").style.display = "block";
+    }
+
+    function closeRightMenu() {
+        document.getElementById("rightMenu").style.display = "none";
+    }
+</script>
+
+<script>
+    function openLeftMenu() {
+        document.getElementById("leftMenu").style.display = "block";
+    }
+
+    function closeLeftMenu() {
+        document.getElementById("leftMenu").style.display = "none";
+    }
+</script>
+
+<script>
+    function openFilterSearch() {
+        document.getElementById("filter_search").style.display = "block";
+    }
+
+    function closeFilterSearch() {
+        document.getElementById("filter_search").style.display = "none";
+    }
+</script>
+
+<!-- ============================================================== -->
+<!-- This page plugins -->
+<!-- ============================================================== -->
+
+</body>
+</html>
